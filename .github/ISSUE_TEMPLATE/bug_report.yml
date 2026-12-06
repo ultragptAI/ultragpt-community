@@ -1,0 +1,81 @@
+name: Bug report
+description: Report reproducible behaviour in the UltraGPT app, API or developer portal
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Before you start:
+        - **Security vulnerabilities must not be reported here** — follow the [private disclosure process](https://ultragpt.pro/security#disclosure).
+        - Account, billing or private request problems go to [developer support](https://developers.ultragpt.pro/support).
+        - Check the [status page](https://developers.ultragpt.pro/status) for ongoing incidents.
+        - **Remove API keys, tokens, personal data and customer data** from everything you paste, including screenshots.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Product area
+      options:
+        - Web app (app.ultragpt.pro)
+        - API — OpenAI-compatible endpoints
+        - API — Anthropic-compatible endpoints (/v1/messages)
+        - Developer portal (keys, billing, usage)
+        - Integration with a third-party tool
+        - Documentation or examples
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear, short description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps or a minimal request. Replace keys with `$ULTRAGPT_API_KEY`.
+      placeholder: |
+        1. ...
+        2. ...
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the HTTP status and error `type`/`code` for API problems.
+    validations:
+      required: true
+  - type: input
+    id: generation
+    attributes:
+      label: Generation ID and time (API only)
+      description: The `x-ultragpt-generation-id` response header and the approximate UTC time of the request.
+      placeholder: "<generation id>, 2026-01-01 12:00 UTC"
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and OS, or SDK and version, or tool name and version. Include the model ID if relevant.
+      placeholder: "openai-python 3.x, macOS 15, model <model-id>"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed API keys, tokens, personal data and customer data from this report.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
