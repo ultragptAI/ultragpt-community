@@ -1,0 +1,30 @@
+name: Documentation or example problem
+description: Report an error, gap or broken example in the docs, API reference or ultragpt-examples
+title: "[Docs]: "
+labels: ["documentation", "triage"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page, file or URL
+      placeholder: "https://developers.ultragpt.pro/docs#... or ultragpt-examples/python/chat.py"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Quote the text or code, and describe what the API actually does. Redact keys and request content.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed API keys and private data from this report.
+          required: true
